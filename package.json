@@ -1,0 +1,26 @@
+{
+  "name": "py",
+  "version": "1.0.0",
+  "description": "A Python interpreter for OllieOS, powered by Pyodide.",
+  "main": "./src/index.ts",
+  "scripts": {
+    "build": "webpack",
+    "watch": "webpack --watch"
+  },
+  "author": "obfuscatedgenerated",
+  "license": "MIT",
+  "dependencies": {
+    "ollieos": "github:obfuscatedgenerated/obfuscatedgenerated.github.io"
+  },
+  "devDependencies": {
+    "extra-watch-webpack-plugin": "^1.0.3",
+    "ts-loader": "^9.4.4",
+    "typescript": "^5.1.6",
+    "webpack": "^5.88.1",
+    "webpack-cli": "^5.1.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/obfuscatedgenerated/ollieos_py.git"
+  }
+}
