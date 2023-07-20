@@ -3,6 +3,8 @@ import type { AsyncProgram } from "ollieos/src/types";
 
 import { loadPyodide } from "../pyodide_loader";
 
+let last_stdout = "";
+
 export default {
     name: "py",
     description: "Python interpreter powered by Pyodide",
@@ -35,10 +37,22 @@ export default {
         // prepare pyodide
         const py = await loadPyodide({ // load pyodide using the custom callbacks
             stdout: (data) => {
+                // replace \n not starting with \r with \r\n
+                data = data.replace(/(?<!\r)\n/g, "\r\n");
                 term.write(data);
+                last_stdout = data;
             },
             stderr: (data) => {
+                // replace \n not starting with \r with \r\n
+                data = data.replace(/(?<!\r)\n/g, "\r\n");
                 term.write(`${PREFABS.error}${data}${STYLE.reset_all}`);
+            },
+                // TODO: make sync method of getting keypress on terminal, or make terminal provide a synchronous input prompt to allow stdin
+            stdin: () => {
+                // prompt using last stdout
+                // an improvement to the default stdin prompt
+
+                return prompt(`Last stdout:\n${last_stdout}\n\nEnter stdin:`);
             }
         });
 
