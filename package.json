@@ -10,13 +10,14 @@
   "author": "obfuscatedgenerated",
   "license": "MIT",
   "dependencies": {
-    "ollieos": "github:obfuscatedgenerated/obfuscatedgenerated.github.io"
+    "ollieos": "github:obfuscatedgenerated/obfuscatedgenerated.github.io",
+    "pyodide": "^0.23.4"
   },
   "devDependencies": {
     "extra-watch-webpack-plugin": "^1.0.3",
     "ts-loader": "^9.4.4",
     "typescript": "^5.1.6",
-    "webpack": "^5.88.1",
+    "webpack": "^5.88.2",
     "webpack-cli": "^5.1.4"
   },
   "repository": {
