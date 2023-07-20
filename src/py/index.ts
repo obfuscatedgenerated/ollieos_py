@@ -1,8 +1,7 @@
 import { ANSI } from "ollieos/src/term_ctl";
-
 import type { AsyncProgram } from "ollieos/src/types";
 
-import { loadPyodide } from "pyodide";
+import { loadPyodide } from "../pyodide_loader";
 
 export default {
     name: "py",
