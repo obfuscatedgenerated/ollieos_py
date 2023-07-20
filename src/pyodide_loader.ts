@@ -35,7 +35,7 @@ export const loadPyodide = async (options?: {
     // create script tag
     const script = document.createElement("script");
     script.id = "defer_py";
-    script.src = "https://unpkg.com/pyodide";
+    script.src = "https://cdn.jsdelivr.net/pyodide/latest/full/pyodide.js";
     document.head.appendChild(script);
 
     // wait for pyodide to load
