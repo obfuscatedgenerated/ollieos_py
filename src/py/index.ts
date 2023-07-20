@@ -90,6 +90,7 @@ export default {
         // although this could just be because the pyodide instance is shared
         // TODO: reset pyodide instance each time, but avoid calling loadPyodide each time
         // perhaps keep a source of truth for the pyodide instance and copy it each time then roll back to the source of truth when done
+        // also, sometimes newlines arent breaking, esp after input()
                 
 
         // run the python code
