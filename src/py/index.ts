@@ -2,7 +2,7 @@ import { ANSI } from "ollieos/src/term_ctl";
 
 import type { AsyncProgram } from "ollieos/src/types";
 
-import { PyodideInterface } from "pyodide";
+import { loadPyodide } from "pyodide";
 
 export default {
     name: "py",
@@ -34,9 +34,7 @@ export default {
         const value = fs.read_file(full_path) as string;
 
         // prepare pyodide
-        // fetch the loadPyodide function exposed from the window object (due to the way pyodide is loaded)
-        const loadPyodide = (window as any).loadPyodide;
-        const py: PyodideInterface = await loadPyodide({ // load pyodide using the custom callbacks
+        const py = await loadPyodide({ // load pyodide using the custom callbacks
             stdout: (data) => {
                 term.write(data);
             },
