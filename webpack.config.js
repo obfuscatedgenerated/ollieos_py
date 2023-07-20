@@ -30,6 +30,7 @@ const homepage_url = "https://ollieg.codes";
 // key: the name of the module
 // value: the external name
 const externals = {
+    "pyodide": "https://cdn.jsdelivr.net/npm/pyodide/pyodide.min.js",
 };
 
 
