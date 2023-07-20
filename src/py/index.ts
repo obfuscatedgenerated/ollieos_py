@@ -85,6 +85,11 @@ export default {
                 current_stderr += char;
             }
         });
+
+        // TODO: stdout is kinda broken, it sometimes just wont print anything once its run a couple times
+        // although this could just be because the pyodide instance is shared
+        // TODO: reset pyodide instance each time, but avoid calling loadPyodide each time
+        // perhaps keep a source of truth for the pyodide instance and copy it each time then roll back to the source of truth when done
                 
 
         // run the python code
