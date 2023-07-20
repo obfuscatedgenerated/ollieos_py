@@ -1,9 +1,10 @@
-import { ANSI } from "ollieos/src/term_ctl";
+import { ANSI, NEWLINE } from "ollieos/src/term_ctl";
 import type { AsyncProgram } from "ollieos/src/types";
 
 import { loadPyodide } from "../pyodide_loader";
 
 let last_stdout = "";
+let current_stderr = "";
 
 export default {
     name: "py",
@@ -36,18 +37,18 @@ export default {
 
         // prepare pyodide
         const py = await loadPyodide({ // load pyodide using the custom callbacks
-            stdout: (data) => {
-                // replace \n not starting with \r with \r\n
-                data = data.replace(/(?<!\r)\n/g, "\r\n");
-                term.write(data);
-                last_stdout = data;
-            },
-            stderr: (data) => {
-                // replace \n not starting with \r with \r\n
-                data = data.replace(/(?<!\r)\n/g, "\r\n");
-                term.write(`${PREFABS.error}${data}${STYLE.reset_all}`);
-            },
-                // TODO: make sync method of getting keypress on terminal, or make terminal provide a synchronous input prompt to allow stdin
+            //stdout: (data) => {
+            //    // replace \n not starting with \r with \r\n
+            //    data = data.replace(/(?<!\r)\n/g, "\r\n");
+            //    term.write(data);
+            //    last_stdout = data;
+            //},
+            //stderr: (data) => {
+            //    // replace \n not starting with \r with \r\n
+            //    data = data.replace(/(?<!\r)\n/g, "\r\n");
+            //    term.write(`${PREFABS.error}${data}${STYLE.reset_all}`);
+            //},
+            // TODO: make sync method of getting keypress on terminal, or make terminal provide a synchronous input prompt to allow stdin
             stdin: () => {
                 // prompt using last stdout
                 // an improvement to the default stdin prompt
@@ -55,6 +56,36 @@ export default {
                 return prompt(`Last stdout:\n${last_stdout}\n\nEnter stdin:`);
             }
         });
+
+        py.setStdout({
+            isatty: true, raw: (data: number) => {
+                const char = String.fromCharCode(data);
+                
+                if (char === "\n") {
+                    term.write(NEWLINE);
+                    last_stdout = "";
+                    return;
+                }
+
+                term.write(char);
+                last_stdout += char;
+            }
+        });
+
+        py.setStderr({
+            isatty: true, raw: (data: number) => {
+                const char = String.fromCharCode(data);
+
+                if (char === "\n") {
+                    term.write(`${PREFABS.error}${current_stderr}${STYLE.reset_all}`);
+                    current_stderr = "";
+                    return;
+                }
+
+                current_stderr += char;
+            }
+        });
+                
 
         // run the python code
         py.runPython(value);
