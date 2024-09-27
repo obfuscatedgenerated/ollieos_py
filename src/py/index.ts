@@ -49,6 +49,7 @@ export default {
             //    term.write(`${PREFABS.error}${data}${STYLE.reset_all}`);
             //},
             // TODO: make sync method of getting keypress on terminal, or make terminal provide a synchronous input prompt to allow stdin
+            // TODO: add newline after each input prompt? need to check args... would be better to just implement stdin properly somehow or override input() in python as a cheap trick
             stdin: () => {
                 // prompt using last stdout
                 // an improvement to the default stdin prompt
