@@ -1,17 +1,90 @@
-import { ANSI, NEWLINE } from "ollieos/src/term_ctl";
-import type { AsyncProgram } from "ollieos/src/types";
+//import { ANSI, NEWLINE } from "ollieos/term_ctl";
+import type { Program } from "ollieos/types";
 
 import { loadPyodide } from "../pyodide_loader";
 
 let last_stdout = "";
 let current_stderr = "";
 
+export const NEWLINE = "\r\n";
+const FG = {
+    reset: "\x1B[39m",
+    black: "\x1B[30m",
+    red: "\x1B[31m",
+    green: "\x1B[32m",
+    yellow: "\x1B[33m",
+    blue: "\x1B[34m",
+    magenta: "\x1B[35m",
+    cyan: "\x1B[36m",
+    white: "\x1B[37m",
+    gray: "\x1B[90m"
+};
+
+const BG = {
+    reset: "\x1B[49m",
+    black: "\x1B[40m",
+    red: "\x1B[41m",
+    green: "\x1B[42m",
+    yellow: "\x1B[44m",
+    blue: "\x1B[44m",
+    magenta: "\x1B[45m",
+    cyan: "\x1B[46m",
+    white: "\x1B[47m",
+    gray: "\x1B[100m"
+}
+
+const STYLE = {
+    reset_all: "\x1B[0m",
+    bold: "\x1B[1m",
+    dim: "\x1B[2m",
+    no_bold_or_dim: "\x1B[22m",
+    italic: "\x1B[3m",
+    no_italic: "\x1B[23m",
+    underline: "\x1B[4m",
+    double_underline: "\x1B[21m",
+    no_underline: "\x1B[24m",
+    inverse: "\x1B[7m",
+    no_inverse: "\x1B[27m",
+    hidden: "\x1B[8m",
+    no_hidden: "\x1B[28m",
+    strikethrough: "\x1B[9m",
+    no_strikethrough: "\x1B[29m",
+    negative: "\x1B[7m",
+    positive: "\x1B[27m"
+}
+
+const CURSOR = {
+    // TODO: move cursor manipulation from edit to substitution functions here
+    invisible: "\x1B[?25l",
+    visible: "\x1B[?25h",
+}
+
+const PREFABS = {
+    program_name: FG.cyan + STYLE.italic + STYLE.bold,
+    error: FG.red + STYLE.bold,
+    variable_name: FG.yellow + STYLE.bold,
+    file_path: FG.green + STYLE.bold,
+    dir_name: FG.blue + STYLE.bold,
+    secret: STYLE.hidden + CURSOR.invisible,
+}
+
+const ANSI = {
+    FG,
+    BG,
+    STYLE,
+    CURSOR,
+    PREFABS
+}
+
+// copied across ANSI temporarily until solution to export with the types is found
+// TODO: remove this when solution is found
+
 export default {
     name: "py",
     description: "Python interpreter powered by Pyodide",
     usage_suffix: "",
     arg_descriptions: {},
-    async_main: async (data) => {
+    main: async (data) => {
         // extract from data to make code less verbose
         const { args, term } = data;
 
@@ -103,4 +176,4 @@ export default {
 
         return 0;
     }
-} as AsyncProgram;
+} as Program;

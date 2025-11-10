@@ -1,3 +1,5 @@
 /dist/
 /maps/
 /node_modules/
+*.iml
+/.idea/

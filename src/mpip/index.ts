@@ -1,11 +1,11 @@
-import type { SyncProgram } from "ollieos/src/types";
+import type { Program } from "ollieos/types";
 
 export default {
     name: "mpip",
     description: "Micropip package manager",
     usage_suffix: "",
     arg_descriptions: {},
-    main: (data) => {
+    main: async (data) => {
         // extract from data to make code less verbose
         const { term } = data;
 
@@ -13,4 +13,4 @@ export default {
 
         return 0;
     }
-} as SyncProgram;
+} as Program;
