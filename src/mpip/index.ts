@@ -9,7 +9,7 @@ export default {
         // extract from data to make code less verbose
         const { term } = data;
 
-        term.writeln("hello package!");
+        term.writeln("Not yet implemented.");
 
         return 0;
     }

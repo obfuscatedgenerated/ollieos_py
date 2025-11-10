@@ -94,7 +94,7 @@ export default {
         const file_arg = args[0];
 
         if (!file_arg) {
-            term.writeln(`${PREFABS.error} No file specified. REPL is not supported yet.${STYLE.reset_all}`);
+            term.writeln(`${PREFABS.error}No file specified. REPL is not supported yet.${STYLE.reset_all}`);
             return 1;
         }
 
@@ -102,7 +102,7 @@ export default {
         const full_path = fs.join(fs.get_cwd(), file_arg);
 
         if (!fs.exists(full_path)) {
-            term.writeln(`${PREFABS.error} File not found.${STYLE.reset_all}`);
+            term.writeln(`${PREFABS.error}File not found.${STYLE.reset_all}`);
             return 1;
         }
 
