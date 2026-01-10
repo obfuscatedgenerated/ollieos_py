@@ -9,7 +9,7 @@ const pkgbuild = require("ollieos_pkgbuild");
 // value: the path to the entry point
 const programs = {
     "py": "./src/py/index.ts",
-    "mpip": "./src/mpip/index.ts",
+    //"mpip": "./src/mpip/index.ts",
 };
 
 // EDIT THIS ARRAY TO ADD DEPENDENCIES FOR THE VERSION BEING BUILT

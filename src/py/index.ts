@@ -84,9 +84,10 @@ export default {
     description: "Python interpreter powered by Pyodide",
     usage_suffix: "",
     arg_descriptions: {},
+    compat: "2.0.0",
     main: async (data) => {
         // extract from data to make code less verbose
-        const { args, term } = data;
+        const { kernel, args, term } = data;
 
         // extract from ANSI to make code less verbose
         const { PREFABS, STYLE } = ANSI;
@@ -98,15 +99,15 @@ export default {
             return 1;
         }
 
-        const fs = term.get_fs();
+        const fs = kernel.get_fs();
         const full_path = fs.join(fs.get_cwd(), file_arg);
 
-        if (!fs.exists(full_path)) {
+        if (!await fs.exists(full_path)) {
             term.writeln(`${PREFABS.error}File not found.${STYLE.reset_all}`);
             return 1;
         }
 
-        const value = fs.read_file(full_path) as string;
+        const value = await fs.read_file(full_path) as string;
 
         // prepare pyodide
         const py = await loadPyodide({ // load pyodide using the custom callbacks
