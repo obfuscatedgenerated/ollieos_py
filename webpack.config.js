@@ -25,8 +25,6 @@ const homepage_url = "https://ollieg.codes";
 // EDIT THIS OBJECT TO DEFINE ADDITIONAL WEBPACK EXTERNALS
 // key: the name of the module
 // value: the external name
-const externals = {
-    "pyodide": "https://cdn.jsdelivr.net/npm/pyodide/pyodide.min.js",
-};
+const externals = {};
 
 module.exports = pkgbuild(programs, deps, homepage_url, externals);

@@ -1,6 +1,6 @@
 {
   "name": "py",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A Python interpreter for OllieOS, powered by Pyodide.",
   "main": "./src/index.ts",
   "scripts": {

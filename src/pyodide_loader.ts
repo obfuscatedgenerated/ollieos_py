@@ -1,68 +1,13 @@
-// reduce bundle size by not including the pyodide data
-// we will instruct the browser to load pyodide via a script tag and replace the local loadPyodide function with the window.loadPyodide function
+// pyodide is loaded from the cdn rather than bundled, to keep the package small
+// programs run in a worker, so it is imported as an es module rather than with a script tag
 
 import type { PyodideInterface } from "pyodide";
 
-export const loadPyodide = async (options?: {
-    indexURL?: string;
-    lockFileURL?: string;
-    homedir?: string;
-    fullStdLib?: boolean;
-    stdLibURL?: string;
-    stdin?: () => string;
-    stdout?: (msg: string) => void;
-    stderr?: (msg: string) => void;
-    jsglobals?: object;
-    args?: string[];
-    _node_mounts?: string[];
-}): Promise<PyodideInterface> => {
-    // look for cached pyodide in global
-    if ((window as any).cached_pyodide) {
-        if ((window as any).cached_pyodide_options === JSON.stringify(options)) {
-            console.log("Using cached pyodide");
-            return (window as any).cached_pyodide;
-        }
+// keep in step with the pyodide dev dependency, so the types match what is loaded
+const PYODIDE_VERSION = "0.23.4";
+const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
-        console.warn("Cached pyodide options do not match. Ignoring cache");
-    }
-
-    // look for existing pyodide script tag
-    const existing = document.querySelector("#defer_py");
-    if (existing) {
-        console.log("Found existing pyodide script tag");
-
-        if (!existing.classList.contains("loaded")) {
-            // wait for pyodide to load
-            await new Promise((resolve) => {
-                existing.addEventListener("load", () => {
-                    existing.classList.add("loaded");
-                    resolve(null);
-                });
-            });
-        }
-
-        (window as any).cached_pyodide = (window as any).loadPyodide(options);
-        (window as any).cached_pyodide_options = JSON.stringify(options);
-        return (window as any).loadPyodide(options);
-    }
-
-    console.log("Loading pyodide");
-
-    // create script tag
-    const script = document.createElement("script");
-    script.id = "defer_py";
-    script.src = "https://cdn.jsdelivr.net/npm/pyodide/pyodide.min.js";
-    document.head.appendChild(script);
-
-    // wait for pyodide to load
-    await new Promise((resolve) => {
-        script.addEventListener("load", () => {
-            script.classList.add("loaded");
-            resolve(null);
-        });
-    });
-
-    (window as any).cached_pyodide = (window as any).loadPyodide(options);
-    (window as any).cached_pyodide_options = JSON.stringify(options);
-    return (window as any).loadPyodide(options);
-}
+export const load_pyodide = async (): Promise<PyodideInterface> => {
+    const { loadPyodide } = await import(/* webpackIgnore: true */ `${PYODIDE_URL}pyodide.mjs`) as typeof import("pyodide");
+    return await loadPyodide({ indexURL: PYODIDE_URL });
+};
